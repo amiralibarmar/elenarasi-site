@@ -340,9 +340,26 @@ button {
   .site-header__actions {
     margin-inline-start: auto;
   }
+  .site-header__inner {
+    gap: 12px;
+  }
+  .site-header__actions {
+    gap: 8px;
+  }
+  .logo__en {
+    font-size: 1.3rem;
+  }
+  .logo__fa {
+    font-size: 0.68rem;
+  }
   .site-header .btn--sm {
-    padding-inline: 14px;
-    font-size: 0.85rem;
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+  }
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
   }
   .site-nav {
     order: 3;
