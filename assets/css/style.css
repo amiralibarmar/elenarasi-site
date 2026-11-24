@@ -1451,3 +1451,69 @@ textarea.input {
 .form-success:focus {
   outline: none;
 }
+
+/* ==========================================================================
+   English version (LTR) — applies only to <html lang="en">
+   Layout already uses logical properties, so it mirrors by itself.
+   Here: Latin typography and tighter line-heights.
+   ========================================================================== */
+html[lang="en"] {
+  --font-fa: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Vazirmatn", sans-serif;
+}
+html[lang="en"] body {
+  line-height: 1.7;
+}
+html[lang="en"] :is(p, li, dd, dt, summary, label, legend, .btn, .hint, .field-error) {
+  line-height: 1.7;
+}
+html[lang="en"] :is(h1, h2, h3, h4, .hero__title, .page-hero__title, .section-title, .final-cta__title, .pkg__title, .stat__num) {
+  font-family: var(--font-logo);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+html[lang="en"] :is(h3, h4) {
+  font-weight: 600;
+}
+html[lang="en"] .hero__title {
+  font-size: clamp(2.5rem, 6vw, 4.1rem);
+}
+html[lang="en"] .page-hero__title,
+html[lang="en"] .final-cta__title {
+  font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+}
+html[lang="en"] .section-title {
+  font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+}
+html[lang="en"] .pkg__title {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+}
+html[lang="en"] :is(.card__title, .first-step__title, .pkg__block h3, .why__item h3, .project h4, .network h3, .credentials h3, .booking__info h2, .booking__contact h2) {
+  font-size: 1.4rem;
+}
+html[lang="en"] .stat__num {
+  font-size: 2.6rem;
+}
+html[lang="en"] .logo__fa {
+  font-family: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+}
+html[lang="en"] .site-nav__lang {
+  font-family: "Vazirmatn", "Tahoma", system-ui, sans-serif;
+}
+html[lang="fa"] .site-nav__lang {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  letter-spacing: 0.06em;
+}
+.btn__short {
+  display: none;
+}
+@media (max-width: 640px) {
+  .btn__full {
+    display: none;
+  }
+  .btn__short {
+    display: inline;
+  }
+}
