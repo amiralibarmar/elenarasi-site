@@ -414,21 +414,13 @@ button {
 }
 .hero__media {
   order: -1;
-  position: relative;
   width: min(100%, 360px);
   margin-inline: auto;
-}
-.hero__media::after {
-  content: "";
-  position: absolute;
-  inset: 14px 14px -14px -14px;
+  padding: 14px;
   border: 1px solid var(--gold);
-  pointer-events: none;
 }
 .hero__media picture,
 .hero__media img {
-  position: relative;
-  z-index: 1;
   width: 100%;
 }
 .hero__title {
