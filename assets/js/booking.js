@@ -6,13 +6,15 @@
   // Paste the production webhook URL from n8n between the quotes.
   var WEBHOOK_URL = "";
 
-  var MSG_REQUIRED = "این بخش را پر کنید.";
-  var MSG_EMAIL = "ایمیل را درست وارد کنید.";
-  var MSG_PHONE = "شماره را با کد کشور وارد کنید، مثلاً ‎+971…";
-  var MSG_FAIL = "ارسال انجام نشد؛ لطفاً دوباره تلاش کنید.";
-
   var form = document.getElementById("booking-form");
   if (!form) return;
+
+  // Messages default to Persian; the English page overrides them with data-* attributes on the form.
+  var MSG_REQUIRED = form.dataset.msgRequired || "این بخش را پر کنید.";
+  var MSG_EMAIL = form.dataset.msgEmail || "ایمیل را درست وارد کنید.";
+  var MSG_PHONE = form.dataset.msgPhone || "شماره را با کد کشور وارد کنید، مثلاً ‎+971…";
+  var MSG_FAIL = form.dataset.msgFail || "ارسال انجام نشد؛ لطفاً دوباره تلاش کنید.";
+  var MSG_SENDING = form.dataset.msgSending || "در حال ارسال…";
   var submitBtn = form.querySelector(".form-submit");
   var failBox = document.getElementById("form-fail");
   var success = document.getElementById("form-success");
@@ -117,13 +119,14 @@
       whatsapp: value("whatsapp"),
       email: value("email"),
       time: checkedValue("time"),
+      lang: document.documentElement.lang || "fa",
       website: value("website"), // hidden anti-bot field; n8n ignores requests where it is filled
       submittedAt: new Date().toISOString()
     };
 
     var label = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = "در حال ارسال…";
+    submitBtn.textContent = MSG_SENDING;
 
     fetch(WEBHOOK_URL, {
       method: "POST",
