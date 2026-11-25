@@ -4,7 +4,7 @@
   "use strict";
 
   // Paste the production webhook URL from n8n between the quotes.
-  var WEBHOOK_URL = "";
+  var WEBHOOK_URL = "https://n8n.amirn8nflow.xyz/webhook/elenarasi-booking";
 
   var form = document.getElementById("booking-form");
   if (!form) return;
