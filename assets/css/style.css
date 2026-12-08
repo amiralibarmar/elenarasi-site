@@ -416,8 +416,6 @@ button {
   order: -1;
   width: min(100%, 360px);
   margin-inline: auto;
-  padding: 14px;
-  border: 1px solid var(--gold);
 }
 .hero__media picture,
 .hero__media img {
