@@ -68,7 +68,7 @@ body {
   margin: 0;
   font-family: var(--font-fa);
   font-size: 17px;
-  line-height: 1.9;
+  line-height: 1.65;
   color: var(--charcoal);
   background: var(--white);
   -webkit-font-smoothing: antialiased;
@@ -429,7 +429,7 @@ button {
 .hero__sub {
   margin-top: 24px;
   font-size: 1.1rem;
-  line-height: 2;
+  line-height: 1.7;
   color: var(--text-soft);
 }
 .hero__cta {
@@ -468,21 +468,21 @@ button {
 /* ---------- Pain points (ivory) ---------- */
 .pain__list {
   display: grid;
-  gap: 8px 56px;
+  gap: 12px 56px;
   max-width: 940px;
   margin-inline: auto;
 }
 .pain__item {
-  padding-block: 14px;
-  padding-inline-start: 22px;
+  padding-block: 4px;
+  padding-inline-start: 18px;
   border-inline-start: 1px solid var(--gold);
   font-size: 1.1rem;
 }
 .pain__closing {
   max-width: 760px;
-  margin: 48px auto 0;
+  margin: 32px auto 0;
   font-size: 1.25rem;
-  line-height: 2.05;
+  line-height: 1.7;
   font-weight: 400;
 }
 @media (min-width: 760px) {
@@ -526,7 +526,7 @@ button {
   padding: 2px 12px;
   border: 1px solid var(--hairline);
   font-size: 0.82rem;
-  line-height: 1.9;
+  line-height: 1.65;
 }
 .card__price {
   margin-top: auto;
@@ -564,7 +564,7 @@ button {
 .why__item p {
   margin-top: 12px;
   font-size: 1rem;
-  line-height: 1.95;
+  line-height: 1.65;
   color: var(--on-emerald);
 }
 .why__item--featured {
@@ -651,7 +651,7 @@ button {
   display: block;
   font-size: 1.2rem;
   font-weight: 600;
-  line-height: 2;
+  line-height: 1.7;
 }
 .trust__note p {
   margin-top: 6px;
@@ -842,7 +842,7 @@ button {
   max-width: 740px;
   margin: 26px auto 0;
   font-size: 1.1rem;
-  line-height: 2.05;
+  line-height: 1.7;
   color: var(--text-soft);
 }
 @media (min-width: 900px) {
@@ -901,7 +901,7 @@ button {
   padding: 2px 16px;
   border: 1px solid var(--gold);
   font-size: 0.85rem;
-  line-height: 1.9;
+  line-height: 1.65;
 }
 .pkg__title {
   font-size: clamp(1.7rem, 3.4vw, 2.3rem);
@@ -918,7 +918,7 @@ button {
 .pkg__lead {
   margin-top: 22px;
   font-size: 1.2rem;
-  line-height: 2;
+  line-height: 1.7;
 }
 .pkg__text {
   margin-top: 14px;
@@ -1021,7 +1021,7 @@ button {
   margin-top: 4px;
   color: var(--soft);
   font-size: 0.98rem;
-  line-height: 1.95;
+  line-height: 1.65;
 }
 @media (min-width: 640px) {
   .projects {
@@ -1128,7 +1128,7 @@ button {
 }
 .prose p {
   font-size: 1.15rem;
-  line-height: 2.2;
+  line-height: 1.7;
 }
 .prose p + p {
   margin-top: 1.3em;
@@ -1157,7 +1157,7 @@ button {
   padding: 4px 16px;
   border: 1px solid var(--gold);
   font-size: 0.95rem;
-  line-height: 1.9;
+  line-height: 1.65;
 }
 @media (min-width: 860px) {
   .credentials {
@@ -1181,7 +1181,7 @@ button {
 .network p {
   margin-top: 18px;
   color: var(--on-emerald);
-  line-height: 2.05;
+  line-height: 1.7;
 }
 @media (min-width: 800px) {
   .network {
@@ -1435,7 +1435,7 @@ textarea.input {
 .form-success p {
   font-size: 1.35rem;
   font-weight: 300;
-  line-height: 2.1;
+  line-height: 1.7;
 }
 .form-success::before {
   content: "";
@@ -1458,10 +1458,10 @@ html[lang="en"] {
   --font-fa: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Vazirmatn", sans-serif;
 }
 html[lang="en"] body {
-  line-height: 1.7;
+  line-height: 1.55;
 }
 html[lang="en"] :is(p, li, dd, dt, summary, label, legend, .btn, .hint, .field-error) {
-  line-height: 1.7;
+  line-height: 1.55;
 }
 html[lang="en"] :is(h1, h2, h3, h4, .hero__title, .page-hero__title, .section-title, .final-cta__title, .pkg__title, .stat__num) {
   font-family: var(--font-logo);
