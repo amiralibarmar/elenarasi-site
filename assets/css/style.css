@@ -494,34 +494,33 @@ button {
 /* ---------- Packages ---------- */
 .cards {
   display: grid;
-  gap: 24px;
+  gap: 56px;
 }
 .card {
   display: flex;
   flex-direction: column;
-  padding: 36px 30px 32px;
   background: var(--white);
-  border: 1px solid var(--gold);
 }
 .card__title {
   font-size: 1.5rem;
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 .card__kicker {
-  margin-top: 4px;
+  margin-top: 0;
   font-size: 0.95rem;
   color: var(--text-soft);
 }
 .card__desc {
-  margin-top: 18px;
+  margin-top: 8px;
+  line-height: 1.75;
   color: var(--text-soft);
 }
 .card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 12px;
 }
 .card__tags li {
   padding: 2px 12px;
@@ -531,19 +530,19 @@ button {
 }
 .card__price {
   margin-top: auto;
-  padding-top: 26px;
+  padding-top: 12px;
   font-size: 1.5rem;
   font-weight: 500;
   color: var(--gold);
 }
 .card .btn {
-  margin-top: 20px;
+  margin-top: 12px;
   width: 100%;
 }
 @media (min-width: 900px) {
   .cards {
     grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    gap: 40px;
   }
 }
 
