@@ -161,14 +161,6 @@ button {
   line-height: 1.5;
   text-align: center;
 }
-.section-title::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: 22px auto 0;
-  background: var(--gold);
-}
 .section--emerald .section-title {
   color: var(--white);
 }
@@ -197,7 +189,7 @@ button {
   line-height: 1.5;
   text-align: center;
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .btn:hover {
   background: var(--charcoal);
@@ -224,7 +216,6 @@ button {
   top: 0;
   z-index: 100;
   background: var(--white);
-  border-bottom: 1px solid var(--hairline);
 }
 .site-header__inner {
   display: flex;
@@ -271,7 +262,7 @@ button {
   height: 1px;
   background: var(--gold);
   transform: scaleX(0);
-  transition: transform 0.25s ease;
+  transition: transform 0.15s ease;
 }
 .site-nav__link:hover::after,
 .site-nav__link[aria-current="page"]::after {
@@ -287,7 +278,6 @@ button {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--hairline);
   border-radius: 2px;
   background: transparent;
   cursor: pointer;
@@ -300,7 +290,7 @@ button {
   height: 1px;
   margin-inline: auto;
   background: var(--charcoal);
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 .menu-toggle__bars {
   position: relative;
@@ -443,13 +433,6 @@ button {
   font-size: 0.95rem;
   color: var(--text-soft);
 }
-.hero__trust::before {
-  content: "";
-  flex: none;
-  width: 40px;
-  height: 1px;
-  background: var(--gold);
-}
 @media (min-width: 900px) {
   .hero {
     padding-block: 72px var(--section-pad);
@@ -475,7 +458,6 @@ button {
 .pain__item {
   padding-block: 4px;
   padding-inline-start: 18px;
-  border-inline-start: 1px solid var(--gold);
   font-size: 1.1rem;
 }
 .pain__closing {
@@ -524,7 +506,6 @@ button {
 }
 .card__tags li {
   padding: 2px 12px;
-  border: 1px solid var(--hairline);
   font-size: 0.82rem;
   line-height: 1.65;
 }
@@ -553,7 +534,6 @@ button {
 }
 .why__item {
   padding: 30px 28px;
-  border-top: 1px solid var(--hairline);
 }
 .why__item h3 {
   font-size: 1.2rem;
@@ -569,7 +549,6 @@ button {
 }
 .why__item--featured {
   padding: 40px 32px;
-  border: 1px solid var(--gold);
 }
 .why__item--featured h3 {
   font-size: 1.5rem;
@@ -644,7 +623,6 @@ button {
   max-width: 720px;
   margin: 52px auto 0;
   padding-top: 40px;
-  border-top: 1px solid var(--hairline);
   text-align: center;
 }
 .trust__note strong {
@@ -661,9 +639,6 @@ button {
   .stats {
     grid-template-columns: repeat(3, 1fr);
     gap: 0;
-  }
-  .stat + .stat {
-    border-inline-start: 1px solid var(--hairline);
   }
 }
 
@@ -684,14 +659,6 @@ button {
   font-weight: 200;
   line-height: 1.3;
   color: var(--gold);
-}
-.step__num::after {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 1px;
-  margin: 8px auto 0;
-  background: var(--gold);
 }
 .step p {
   margin-top: 16px;
@@ -743,11 +710,7 @@ button {
   font-size: 0.98rem;
 }
 .site-footer__list a {
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s ease;
-}
-.site-footer__list a:hover {
-  border-bottom-color: var(--white);
+  transition: border-color 0.12s ease;
 }
 .ltr {
   direction: ltr;
@@ -763,9 +726,8 @@ button {
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--hairline);
   border-radius: 50%;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.15s ease;
 }
 .social a:hover {
   background: rgba(255, 255, 255, 0.12);
@@ -778,7 +740,6 @@ button {
 .site-footer__copy {
   margin-top: 56px;
   padding-block: 22px;
-  border-top: 1px solid rgba(184, 150, 78, 0.45);
   text-align: center;
   font-size: 0.9rem;
   color: var(--on-emerald);
@@ -795,7 +756,7 @@ button {
 .js .reveal {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease;
 }
 .js .reveal.is-visible {
   opacity: 1;
@@ -830,14 +791,6 @@ button {
   font-weight: 300;
   line-height: 1.5;
 }
-.page-hero__title::after {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: 26px auto 0;
-  background: var(--gold);
-}
 .page-hero__sub {
   max-width: 740px;
   margin: 26px auto 0;
@@ -860,7 +813,6 @@ button {
   margin-inline: auto;
   padding: 36px 32px;
   background: var(--white);
-  border: 1px solid var(--gold);
 }
 .first-step__label {
   font-size: 0.95rem;
@@ -899,7 +851,6 @@ button {
   display: inline-block;
   margin-bottom: 18px;
   padding: 2px 16px;
-  border: 1px solid var(--gold);
   font-size: 0.85rem;
   line-height: 1.65;
 }
@@ -926,14 +877,12 @@ button {
 }
 .pkg__meta {
   margin-top: 28px;
-  border-top: 1px solid var(--hairline);
 }
 .pkg__meta div {
   display: grid;
   grid-template-columns: 8.5rem 1fr;
   gap: 16px;
   padding-block: 14px;
-  border-bottom: 1px solid var(--hairline);
 }
 .pkg__meta dt {
   color: var(--soft);
@@ -967,26 +916,11 @@ button {
   font-size: 1.05rem;
   font-weight: 600;
 }
-.pkg__block h3::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--hairline);
-}
 .dash-list li {
   position: relative;
   padding-block: 5px;
   padding-inline-start: 28px;
   color: var(--soft);
-}
-.dash-list li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 1.1rem;
-  width: 14px;
-  height: 1px;
-  background: var(--gold);
 }
 .dash-list strong {
   color: var(--charcoal);
@@ -1010,7 +944,6 @@ button {
 }
 .project {
   padding-block: 16px;
-  border-top: 1px solid var(--hairline);
 }
 .project h4 {
   margin: 0;
@@ -1036,14 +969,12 @@ button {
 .fit {
   max-width: 860px;
   margin-inline: auto;
-  border-top: 1px solid var(--hairline);
 }
 .fit li {
   display: grid;
   gap: 4px 20px;
   align-items: center;
   padding-block: 24px;
-  border-bottom: 1px solid var(--hairline);
 }
 .fit__q {
   font-size: 1.15rem;
@@ -1055,7 +986,6 @@ button {
 }
 .fit__a {
   font-weight: 600;
-  border-bottom: 1px solid var(--gold);
   justify-self: start;
 }
 .fit__a:hover {
@@ -1080,10 +1010,6 @@ button {
 .faq {
   max-width: 820px;
   margin-inline: auto;
-  border-top: 1px solid var(--hairline);
-}
-.faq details {
-  border-bottom: 1px solid var(--hairline);
 }
 .faq summary {
   display: flex;
@@ -1141,7 +1067,6 @@ button {
   max-width: 980px;
   margin: 56px auto 0;
   padding-top: 56px;
-  border-top: 1px solid var(--hairline);
 }
 .credentials h3 {
   margin-bottom: 16px;
@@ -1155,7 +1080,6 @@ button {
 }
 .tags li {
   padding: 4px 16px;
-  border: 1px solid var(--gold);
   font-size: 0.95rem;
   line-height: 1.65;
 }
@@ -1170,7 +1094,6 @@ button {
   max-width: 860px;
   margin-inline: auto;
   padding: 44px 32px;
-  border: 1px solid var(--gold);
   text-align: center;
 }
 .network h3 {
@@ -1232,15 +1155,6 @@ button {
   padding-inline-start: 28px;
   color: var(--text-soft);
 }
-.booking__steps li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 1.25rem;
-  width: 14px;
-  height: 1px;
-  background: var(--gold);
-}
 .booking__steps {
   margin-top: 14px;
 }
@@ -1262,7 +1176,6 @@ button {
 .booking__office {
   margin-top: 28px;
   padding-top: 20px;
-  border-top: 1px solid var(--hairline);
   color: var(--text-soft);
   font-size: 0.98rem;
 }
@@ -1271,7 +1184,6 @@ button {
 .form-card {
   padding: 28px 22px;
   background: var(--white);
-  border: 1px solid var(--gold);
 }
 @media (min-width: 700px) {
   .form-card {
@@ -1346,7 +1258,7 @@ textarea.input {
   background: var(--white);
   font-size: 0.98rem;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
 }
 .choice input {
   width: 18px;
@@ -1418,7 +1330,6 @@ textarea.input {
   display: none;
   margin-top: 18px;
   padding: 14px 16px;
-  border: 2px solid var(--charcoal);
   font-weight: 600;
 }
 .form-fail.is-visible {
@@ -1436,14 +1347,6 @@ textarea.input {
   font-size: 1.35rem;
   font-weight: 300;
   line-height: 1.7;
-}
-.form-success::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 1px;
-  margin: 0 auto 28px;
-  background: var(--gold);
 }
 .form-success:focus {
   outline: none;
@@ -1523,13 +1426,9 @@ html[lang="fa"] .lang-switch {
   align-items: center;
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid var(--hairline);
   font-size: 0.9rem;
   color: var(--charcoal);
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-.lang-switch:hover {
-  border-color: var(--gold);
+  transition: border-color 0.12s ease, color 0.12s ease;
 }
 .nav-lang-mobile {
   display: none;
@@ -1541,4 +1440,36 @@ html[lang="fa"] .lang-switch {
   .nav-lang-mobile {
     display: list-item;
   }
+}
+
+/* ---------- No lines or frames: content is separated by space only ---------- */
+.site-header { border-bottom: 1px solid var(--hairline); }
+.pain__item,
+.dash-list li,
+.booking__steps li { padding-inline-start: 0; }
+.why__item,
+.why__item--featured,
+.network,
+.form-card { padding-inline: 0; }
+.card__tags li,
+.tags li { background: var(--ivory); }
+.section--ivory .tags li { background: var(--white); }
+.pkg__badge { padding-inline: 0; font-weight: 600; }
+.social a { background: rgba(255, 255, 255, 0.1); }
+.social a:hover { background: rgba(255, 255, 255, 0.2); }
+.site-footer__list a:hover { text-decoration: underline; }
+.form-fail { background: var(--ivory); }
+.fit__a { color: var(--emerald); }
+
+/* Language switch looks like an outline button */
+.lang-switch {
+  justify-content: center;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.lang-switch:hover {
+  background: var(--gold);
+  color: var(--white);
 }
