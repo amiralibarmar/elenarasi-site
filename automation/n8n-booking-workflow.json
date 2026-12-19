@@ -1,0 +1,397 @@
+{
+  "name": "Elenarasi Booking",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "elenarasi-booking",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://elenarasi.com,https://www.elenarasi.com"
+        }
+      },
+      "name": "Booking Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -224,
+        -16
+      ],
+      "webhookId": "elenarasi-booking",
+      "id": "373dd6dc-ae07-4b3b-ab49-24df02910ddb"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.body.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.body.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c3",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Valid and not bot?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -16
+      ],
+      "id": "617817cf-a587-4066-a579-d4d6145c5fba"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true }",
+        "options": {}
+      },
+      "name": "Respond OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        -112
+      ],
+      "id": "c041c99e-b014-491a-b669-ec86e2166868"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true }",
+        "options": {}
+      },
+      "name": "Respond OK (ignored)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        80
+      ],
+      "id": "0b787f22-2e2e-417e-8910-1737faa0cc47"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "submittedAt": "={{ $('Booking Webhook').item.json.body.submittedAt }}",
+            "name": "={{ $('Booking Webhook').item.json.body.name }}",
+            "business": "={{ $('Booking Webhook').item.json.body.business }}",
+            "field": "={{ $('Booking Webhook').item.json.body.field }}",
+            "location": "={{ $('Booking Webhook').item.json.body.location }}",
+            "staff": "={{ $('Booking Webhook').item.json.body.staff }}",
+            "concerns": "={{ ($('Booking Webhook').item.json.body.concerns || []).join(', ') }}",
+            "details": "={{ $('Booking Webhook').item.json.body.details }}",
+            "whatsapp": "={{ $('Booking Webhook').item.json.body.whatsapp }}",
+            "email": "={{ $('Booking Webhook').item.json.body.email }}",
+            "time": "={{ $('Booking Webhook').item.json.body.time }}",
+            "lang": "={{ $('Booking Webhook').item.json.body.lang }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "submittedAt",
+              "displayName": "submittedAt",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "business",
+              "displayName": "business",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "field",
+              "displayName": "field",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location",
+              "displayName": "location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "staff",
+              "displayName": "staff",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "concerns",
+              "displayName": "concerns",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "details",
+              "displayName": "details",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "whatsapp",
+              "displayName": "whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "lang",
+              "displayName": "lang",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "name": "Save to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        -112
+      ],
+      "id": "da52fa2b-93df-4d9e-8e5f-7e8b9c64feaa",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "info@elenarasi.com",
+        "subject": "=New booking request: {{ $('Booking Webhook').item.json.body.name }}",
+        "message": "=<h2>New booking request</h2>\n<table cellpadding=\"6\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;\">\n<tr><td><b>Name</b></td><td>{{ $('Booking Webhook').item.json.body.name }}</td></tr>\n<tr><td><b>Business</b></td><td>{{ $('Booking Webhook').item.json.body.business }}</td></tr>\n<tr><td><b>Field</b></td><td>{{ $('Booking Webhook').item.json.body.field }}</td></tr>\n<tr><td><b>Location</b></td><td>{{ $('Booking Webhook').item.json.body.location }}</td></tr>\n<tr><td><b>Staff</b></td><td>{{ $('Booking Webhook').item.json.body.staff }}</td></tr>\n<tr><td><b>Concerns</b></td><td>{{ ($('Booking Webhook').item.json.body.concerns || []).join(', ') }}</td></tr>\n<tr><td><b>Details</b></td><td>{{ $('Booking Webhook').item.json.body.details }}</td></tr>\n<tr><td><b>WhatsApp</b></td><td>{{ $('Booking Webhook').item.json.body.whatsapp }}</td></tr>\n<tr><td><b>Email</b></td><td>{{ $('Booking Webhook').item.json.body.email }}</td></tr>\n<tr><td><b>Preferred time</b></td><td>{{ $('Booking Webhook').item.json.body.time }}</td></tr>\n<tr><td><b>Language</b></td><td>{{ $('Booking Webhook').item.json.body.lang }}</td></tr>\n<tr><td><b>Submitted at</b></td><td>{{ $('Booking Webhook').item.json.body.submittedAt }}</td></tr>\n</table>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Email notification",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        672,
+        -112
+      ],
+      "id": "a1bcbb2b-c5c6-4439-b128-23823515c217",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Booking Webhook').item.json.body.email }}",
+        "subject": "Your booking request was received | Dr. Elen Arasi",
+        "message": "=<div style=\"font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222;\">\n<p>Hello {{ $('Booking Webhook').item.json.body.name }},</p>\n<p>Thank you for your booking request. We have received it successfully and will contact you soon to confirm the time.</p>\n<p><b>Your requested time:</b> {{ $('Booking Webhook').item.json.body.time }}</p>\n<p>Best regards,<br>Dr. Elen Arasi<br>info@elenarasi.com</p>\n</div>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        -112
+      ],
+      "id": "abbc8775-4a62-41fb-81a1-5a1c37b5845d",
+      "name": "Confirmation to customer",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Booking Webhook": {
+      "main": [
+        [
+          {
+            "node": "Valid and not bot?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid and not bot?": {
+      "main": [
+        [
+          {
+            "node": "Respond OK",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond OK (ignored)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Email notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond OK": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmation to customer": {
+      "main": [
+        []
+      ]
+    },
+    "Email notification": {
+      "main": [
+        [
+          {
+            "node": "Confirmation to customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "tags": []
+}

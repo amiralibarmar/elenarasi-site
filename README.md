@@ -20,6 +20,7 @@ Built by hand with plain **HTML, CSS and JavaScript**: no framework, no build st
 .
 ├── index.html, services.html, about.html, booking.html   Persian pages (RTL)
 ├── en/                                                    English pages (LTR)
+├── automation/n8n-booking-workflow.json                   n8n workflow behind the booking form
 └── assets/
     ├── css/style.css                                      Single shared stylesheet
     ├── js/main.js                                         Mobile menu and small UI behaviour
@@ -27,6 +28,18 @@ Built by hand with plain **HTML, CSS and JavaScript**: no framework, no build st
     ├── fonts/                                             Self-hosted fonts and the font licence
     └── img/                                               Portrait photo (WebP and JPEG)
 ```
+
+## Booking automation
+
+The booking form is backed by an [n8n](https://n8n.io) workflow, exported to [`automation/n8n-booking-workflow.json`](automation/n8n-booking-workflow.json):
+
+1. **Webhook** receives the form's JSON (CORS limited to the site's domain).
+2. **Filter** drops submissions where the hidden anti-spam field is filled, or the name or email is missing.
+3. **Respond OK** returns `{ "ok": true }` to the browser.
+4. **Google Sheets** appends the request as a new row.
+5. **Gmail** sends a notification email to the consultant, then a confirmation email to the client.
+
+To reuse it: import the JSON into n8n, connect your own Google Sheets and Gmail credentials, set your Google Sheet ID in the Sheets node, and put the workflow's production webhook URL in `WEBHOOK_URL` at the top of `assets/js/booking.js`.
 
 ## Run it locally
 
